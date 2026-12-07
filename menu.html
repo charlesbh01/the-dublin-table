@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu – The Dublin Table</title>
+  <meta name="description" content="The menu at The Dublin Table: starters, main courses and desserts with prices in euros.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Register the menu controls before hiding links. This also works if script.js fails.
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".nav-toggle");
+      if (!button) return;
+      const nav = document.getElementById(button.getAttribute("aria-controls"));
+      if (!nav) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    });
+    document.addEventListener("keydown", function (event) {
+      const nav = document.querySelector(".main-nav.is-open");
+      if (event.key !== "Escape" || !nav) return;
+      const button = document.querySelector(".nav-toggle");
+      nav.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    });
+    document.documentElement.classList.add("nav-ready");
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Header and navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span class="logo-text">The Dublin Table</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main-content">
+    <!-- ===== Page heading ===== -->
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">Our menu</span>
+        <h1>Our Menu</h1>
+        <p>Three starters, three main courses and three desserts, cooked fresh every day with Irish ingredients.</p>
+
+        <!-- Quick links to each category on this page -->
+        <nav class="menu-jump" aria-label="Menu categories">
+          <ul>
+            <li><a href="#starters">Starters</a></li>
+            <li><a href="#main-courses">Main Courses</a></li>
+            <li><a href="#desserts">Desserts</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- ===== Starters ===== -->
+      <section class="menu-category" id="starters" aria-labelledby="starters-heading">
+        <h2 id="starters-heading">Starters</h2>
+        <ul class="card-grid">
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/seafood-chowder.jpg"
+                     alt="A white bowl of creamy chowder with clams in their shells, pieces of white fish and diced carrot"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Seafood Chowder</h3>
+                  <span class="price">€9.50</span>
+                </div>
+                <p>A creamy soup of fresh clams, white fish and vegetables, served with brown bread.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/soup-of-the-day.jpg"
+                     alt="A bowl of green vegetable soup with fresh herbs and two round crackers"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Soup of the Day</h3>
+                  <span class="price">€7.00</span>
+                </div>
+                <p>A seasonal vegetable soup with fresh herbs, served with crisp oat crackers.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/garden-salad.jpg"
+                     alt="A colourful salad of leaves, radishes, tomatoes, cucumber and avocado"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Garden Salad</h3>
+                  <span class="price">€8.00</span>
+                </div>
+                <p>Crisp seasonal leaves and vegetables with a light apple cider dressing.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== Main Courses ===== -->
+      <section class="menu-category" id="main-courses" aria-labelledby="mains-heading">
+        <h2 id="mains-heading">Main Courses</h2>
+        <ul class="card-grid">
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/seared-steak.jpg"
+                     alt="A seared steak with a pink centre resting on fresh salad leaves"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Irish Sirloin Steak</h3>
+                  <span class="price">€26.00</span>
+                </div>
+                <p>Grass-fed Irish sirloin, cooked to your liking and served with dressed leaves.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/seared-trout.jpg"
+                     alt="A crispy-skinned fish fillet on a grey plate with a knife and fork"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Crispy-Skin Trout</h3>
+                  <span class="price">€22.00</span>
+                </div>
+                <p>Pan-fried trout fillet with a crisp golden skin and lemon butter.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/risotto.jpg"
+                     alt="Creamy risotto topped with parmesan and spring onions on a white plate"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Spring Onion Risotto</h3>
+                  <span class="price">€17.50</span>
+                </div>
+                <p>Creamy risotto with spring onions, fresh herbs and aged Irish cheese.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== Desserts ===== -->
+      <section class="menu-category" id="desserts" aria-labelledby="desserts-heading">
+        <h2 id="desserts-heading">Desserts</h2>
+        <ul class="card-grid">
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/cheesecake.jpg"
+                     alt="A slice of creamy cheesecake with blueberry compote"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Blueberry Cheesecake</h3>
+                  <span class="price">€8.00</span>
+                </div>
+                <p>Baked vanilla cheesecake on a biscuit base, topped with blueberry compote.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/raspberry-tart.jpg"
+                     alt="Small custard tartlets, each topped with a fresh raspberry and icing sugar"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Raspberry Tartlets</h3>
+                  <span class="price">€8.50</span>
+                </div>
+                <p>Crisp pastry cases filled with vanilla custard and topped with fresh raspberries.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/berry-crumble.jpg"
+                     alt="A berry crumble dessert served in glass jars with a spoon"
+                     width="800" height="600" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Berry Crumble Pot</h3>
+                  <span class="price">€7.50</span>
+                </div>
+                <p>Warm Irish berries under a buttery oat crumble, served in a glass jar with cream.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== Notes and next step ===== -->
+      <div class="menu-notes">
+        <p class="demo-note">This is an example menu for a fictional restaurant. Dishes and prices are for illustration only. Prices include VAT.</p>
+        <p>Please tell our staff about any allergies or dietary needs before you order.</p>
+        <div class="button-group">
+          <a class="button button-primary" href="contact.html">Contact Us</a>
+          <a class="button button-secondary" href="gallery.html">See the gallery</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Photo credits for this page ===== -->
+    <section class="container photo-credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Photo credits</h2>
+      <p>All photographs are from <a href="https://unsplash.com">Unsplash</a> and are used under the Unsplash Licence. Photographers: Do mee (chowder), Fantastic Ordinary (soup), Nadine Primeau (salad), Justus Menke (steak), Facundo Luca (trout), Julien Pianetti (risotto), Tharun Thejas (cheesecake), Joydeep Pal (tartlets) and Don Ricardo (crumble).</p>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>The Dublin Table</h2>
+          <p>Modern Irish food in the heart of Dublin.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Opening hours</h2>
+          <p>Tuesday to Sunday<br>12:00 – 22:00<br>Closed on Mondays</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><strong>Please note:</strong> The Dublin Table is a fictional restaurant. All names, prices, addresses and contact details are for illustration only.</p>
+        <p>&copy; <span id="year">2026</span> The Dublin Table. Photographs from Unsplash, used under the Unsplash Licence.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

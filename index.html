@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home – The Dublin Table</title>
+  <meta name="description" content="The Dublin Table is a fictional modern Irish restaurant in Dublin, for illustration only.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Register the menu controls before hiding links. This also works if script.js fails.
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".nav-toggle");
+      if (!button) return;
+      const nav = document.getElementById(button.getAttribute("aria-controls"));
+      if (!nav) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    });
+    document.addEventListener("keydown", function (event) {
+      const nav = document.querySelector(".main-nav.is-open");
+      if (event.key !== "Escape" || !nav) return;
+      const button = document.querySelector(".nav-toggle");
+      nav.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    });
+    document.documentElement.classList.add("nav-ready");
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Header and navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span class="logo-text">The Dublin Table</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===== Hero: name, welcome message, main button, large photo ===== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">Modern Irish dining in Dublin</span>
+          <h1 id="hero-heading">Welcome to The Dublin Table</h1>
+          <p>Seasonal Irish food, a warm welcome and a relaxed table for every occasion.</p>
+          <div class="button-group">
+            <a class="button button-primary" href="menu.html">View Menu</a>
+            <a class="button button-secondary" href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <figure class="hero-image">
+          <img src="images/hero-steak.jpg"
+               alt="Sliced grilled steak with chips and herbs on a white plate"
+               width="1200" height="900" data-fallback>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Brief introduction ===== -->
+    <section class="section section-alt" aria-labelledby="intro-heading">
+      <div class="container two-column">
+        <div>
+          <span class="eyebrow">Our restaurant</span>
+          <h2 id="intro-heading">Good food, made simply</h2>
+          <p>The Dublin Table is a neighbourhood restaurant serving modern Irish dishes made with ingredients from local farms and the Irish coast.</p>
+          <p>Our menu is short on purpose: three starters, three main courses and three desserts, all cooked fresh each day.</p>
+          <a class="button button-secondary" href="about.html">Read about us</a>
+        </div>
+
+        <figure class="rounded-image">
+          <img src="images/dining-room.jpg"
+               alt="Dining tables set for guests in a cosy restaurant"
+               width="900" height="675" loading="lazy" data-fallback>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Three featured dishes ===== -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">From our kitchen</span>
+          <h2 id="featured-heading">Featured dishes</h2>
+          <p>Three guest favourites from our menu.</p>
+        </div>
+        <ul class="card-grid">
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/seafood-chowder.jpg" alt="A white bowl of creamy chowder with clams in their shells, pieces of white fish and diced carrot" width="1000" height="750" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Seafood Chowder</h3>
+                  <span class="price">€9.50</span>
+                </div>
+                <p>A creamy soup of fresh clams, white fish and vegetables.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/seared-steak.jpg" alt="A seared steak with a pink centre resting on fresh salad leaves" width="1000" height="750" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Irish Sirloin Steak</h3>
+                  <span class="price">€26.00</span>
+                </div>
+                <p>Grass-fed Irish sirloin, cooked to your liking with dressed leaves.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish-card">
+              <div class="card-image">
+                <img src="images/cheesecake.jpg" alt="A slice of creamy cheesecake with blueberry compote" width="1000" height="750" loading="lazy" data-fallback>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title-row">
+                  <h3>Blueberry Cheesecake</h3>
+                  <span class="price">€8.00</span>
+                </div>
+                <p>Baked vanilla cheesecake topped with blueberry compote.</p>
+                <span class="tag">Vegetarian</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="button-group">
+          <a class="button button-primary" href="menu.html">View Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Three quick reasons to visit ===== -->
+    <section class="section section-alt" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="why-heading">Why guests visit</h2>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Fresh, local ingredients</h3>
+            <p>Beef, fish, dairy and vegetables from Irish producers, chosen by season.</p>
+          </div>
+          <div class="feature">
+            <h3>A simple menu</h3>
+            <p>Nine carefully made dishes, so choosing what to eat is quick and easy.</p>
+          </div>
+          <div class="feature">
+            <h3>A relaxed atmosphere</h3>
+            <p>Warm lighting, wooden tables and friendly staff for lunch or dinner.</p>
+          </div>
+        </div>
+        <div class="button-group">
+          <a class="button button-secondary" href="contact.html">Contact Us</a>
+          <a class="button button-secondary" href="gallery.html">See the gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Photo credits for this page ===== -->
+    <section class="container photo-credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Photo credits</h2>
+      <ul>
+        <li>Steak and chips – Tim Toomey on <a href="https://unsplash.com">Unsplash</a></li>
+        <li>Restaurant tables – Tanja Tepavac on <a href="https://unsplash.com">Unsplash</a></li>
+        <li>Featured dishes – Do mee, Justus Menke and Tharun Thejas on <a href="https://unsplash.com">Unsplash</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>The Dublin Table</h2>
+          <p>Modern Irish food in the heart of Dublin.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Opening hours</h2>
+          <p>Tuesday to Sunday<br>12:00 – 22:00<br>Closed on Mondays</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><strong>Please note:</strong> The Dublin Table is a fictional restaurant. All names, prices, addresses and contact details are for illustration only.</p>
+        <p>&copy; <span id="year">2026</span> The Dublin Table. Photographs from Unsplash, used under the Unsplash Licence.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

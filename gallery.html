@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery – The Dublin Table</title>
+  <meta name="description" content="Photographs of food and the dining room at The Dublin Table.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Register the menu controls before hiding links. This also works if script.js fails.
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".nav-toggle");
+      if (!button) return;
+      const nav = document.getElementById(button.getAttribute("aria-controls"));
+      if (!nav) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    });
+    document.addEventListener("keydown", function (event) {
+      const nav = document.querySelector(".main-nav.is-open");
+      if (event.key !== "Escape" || !nav) return;
+      const button = document.querySelector(".nav-toggle");
+      nav.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    });
+    document.documentElement.classList.add("nav-ready");
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Header and navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span class="logo-text">The Dublin Table</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main-content">
+    <!-- ===== Page heading ===== -->
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">Gallery</span>
+        <h1>Our Gallery</h1>
+        <p>A look at our food, drinks and dining room. Select any photo to see a larger version.</p>
+      </div>
+    </header>
+
+    <!-- ===== Six photographs in a grid ===== -->
+    <section class="section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading" class="visually-hidden">Photographs</h2>
+        <ul class="gallery-grid">
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="Steak and chips – Sliced Irish steak with hand-cut chips and fresh herbs.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/hero-steak.jpg"
+                     alt="Sliced grilled steak with chips and herbs on a white plate"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>Steak and chips</strong>
+                <span>Sliced Irish steak with hand-cut chips and fresh herbs.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="In the kitchen – The final touch: a rich sauce poured just before serving.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/chef-sauce.jpg"
+                     alt="A chef pouring sauce over a plated dish in a dark kitchen"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>In the kitchen</strong>
+                <span>The final touch: a rich sauce poured just before serving.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="Fish of the day – Whole roasted fish with potatoes and tomatoes, made for sharing.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/roasted-fish.jpg"
+                     alt="A whole roasted fish with potatoes and tomatoes"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>Fish of the day</strong>
+                <span>Whole roasted fish with potatoes and tomatoes, made for sharing.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="Ready for guests – Every table is set with care before service begins.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/table-setting.jpg"
+                     alt="A restaurant table with a white cloth, wine glasses and a wooden chair"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>Ready for guests</strong>
+                <span>Every table is set with care before service begins.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="Evening lights – Soft, warm lighting creates a relaxed mood at dinner.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/evening-lights.jpg"
+                     alt="A restaurant dining room with many lights hanging from the ceiling"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>Evening lights</strong>
+                <span>Soft, warm lighting creates a relaxed mood at dinner.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="gallery-item">
+              <div class="card-image">
+                <button class="gallery-open" type="button" data-caption="Raise a glass – A small list of wines chosen to suit our menu.">
+                  <span class="visually-hidden">View larger photo: </span>
+                  <img src="images/wine-glasses.jpg"
+                     alt="Wine glasses and water glasses set along a long dining table"
+                     width="800" height="800" loading="lazy" data-fallback>
+                </button>
+              </div>
+              <figcaption>
+                <strong>Raise a glass</strong>
+                <span>A small list of wines chosen to suit our menu.</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <p class="demo-note gallery-note">These are example photographs used to illustrate a fictional restaurant. They do not show a real venue.</p>
+
+        <div class="button-group">
+          <a class="button button-primary" href="menu.html">View Menu</a>
+          <a class="button button-secondary" href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Photo credits for this page ===== -->
+    <section class="container photo-credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Photo credits</h2>
+      <p>All photographs are from <a href="https://unsplash.com">Unsplash</a> and are used under the Unsplash Licence. Photographers, in order: Tim Toomey, Urban Gyllström, Matouš Brodil, Julie Mallet, Dmitry Spravko and Ronan.</p>
+    </section>
+    <!-- ===== Larger photo view (opened by js/script.js) ===== -->
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightbox-close" type="button">
+          <span aria-hidden="true">&times;</span> Close
+        </button>
+        <img id="lightbox-image" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-hint">Press Esc or select Close to return to the gallery.</p>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>The Dublin Table</h2>
+          <p>Modern Irish food in the heart of Dublin.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Opening hours</h2>
+          <p>Tuesday to Sunday<br>12:00 – 22:00<br>Closed on Mondays</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><strong>Please note:</strong> The Dublin Table is a fictional restaurant. All names, prices, addresses and contact details are for illustration only.</p>
+        <p>&copy; <span id="year">2026</span> The Dublin Table. Photographs from Unsplash, used under the Unsplash Licence.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

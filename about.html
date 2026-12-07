@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us – The Dublin Table</title>
+  <meta name="description" content="About The Dublin Table, a fictional modern Irish restaurant: our story, concept and atmosphere.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Register the menu controls before hiding links. This also works if script.js fails.
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".nav-toggle");
+      if (!button) return;
+      const nav = document.getElementById(button.getAttribute("aria-controls"));
+      if (!nav) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    });
+    document.addEventListener("keydown", function (event) {
+      const nav = document.querySelector(".main-nav.is-open");
+      if (event.key !== "Escape" || !nav) return;
+      const button = document.querySelector(".nav-toggle");
+      nav.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    });
+    document.documentElement.classList.add("nav-ready");
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Header and navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span class="logo-text">The Dublin Table</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html" aria-current="page">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main-content">
+    <!-- ===== Page heading ===== -->
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">About us</span>
+        <h1>About The Dublin Table</h1>
+        <p>A friendly neighbourhood restaurant that brings the best of Irish food to one simple table.</p>
+      </div>
+    </header>
+
+    <!-- ===== Our story ===== -->
+    <section class="section" aria-labelledby="story-heading">
+      <div class="container two-column">
+        <div>
+          <h2 id="story-heading">Our story</h2>
+          <p>The Dublin Table opened its doors with one simple idea: good Irish food, cooked well and shared with friends.</p>
+          <p>Our small kitchen team cooks everything fresh each day. We work with local farmers, bakers and fishmongers, so the menu changes a little with the seasons.</p>
+          <p class="demo-note">The Dublin Table is a fictional restaurant. This story is for illustration only.</p>
+        </div>
+        <figure class="rounded-image">
+          <img src="images/chef-garnishing.jpg"
+               alt="A chef using tweezers to garnish a plated dish"
+               width="900" height="675" loading="lazy" data-fallback>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Concept ===== -->
+    <section class="section section-alt" aria-labelledby="concept-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="concept-heading">Our concept</h2>
+          <p>We keep things simple, so every visit feels easy and relaxed.</p>
+        </div>
+        <ul class="values">
+          <li>
+            <h3>Local and seasonal</h3>
+            <p>We buy from Irish producers and cook with what is fresh at that time of year.</p>
+          </li>
+          <li>
+            <h3>A short menu</h3>
+            <p>Nine dishes in total, so every plate gets our full care and attention.</p>
+          </li>
+          <li>
+            <h3>Fair prices</h3>
+            <p>Honest food at prices that suit a weekday lunch or a special dinner.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Atmosphere ===== -->
+    <section class="section" aria-labelledby="atmosphere-heading">
+      <div class="container two-column">
+        <figure class="rounded-image">
+          <img src="images/dining-room.jpg"
+               alt="Dining tables set for guests in a cosy restaurant"
+               width="900" height="675" loading="lazy" data-fallback>
+        </figure>
+        <div>
+          <h2 id="atmosphere-heading">The atmosphere</h2>
+          <p>Our dining room is warm and welcoming, with wooden tables, soft lighting and space to talk.</p>
+          <p>It is a calm place for a quiet meal for two, a family lunch or dinner with friends.</p>
+          <div class="button-group">
+            <a class="button button-primary" href="menu.html">View Menu</a>
+            <a class="button button-secondary" href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Photo credits for this page ===== -->
+    <section class="container photo-credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Photo credits</h2>
+      <ul>
+        <li>Chef garnishing a dish – Alfonso Betancourt on <a href="https://unsplash.com">Unsplash</a></li>
+        <li>Restaurant tables – Tanja Tepavac on <a href="https://unsplash.com">Unsplash</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>The Dublin Table</h2>
+          <p>Modern Irish food in the heart of Dublin.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Opening hours</h2>
+          <p>Tuesday to Sunday<br>12:00 – 22:00<br>Closed on Mondays</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><strong>Please note:</strong> The Dublin Table is a fictional restaurant. All names, prices, addresses and contact details are for illustration only.</p>
+        <p>&copy; <span id="year">2026</span> The Dublin Table. Photographs from Unsplash, used under the Unsplash Licence.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
